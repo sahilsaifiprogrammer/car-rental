@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Cars</title>
+   <!--  <link rel="stylesheet" href="/css/styles.css"> -->
+</head>
+<body>
+    <h2>Available Cars</h2>
+    <div sec:authorize="hasRole('USER')">
+        <a href="/car/add">Add Your Car</a> | <a href="/subscription">Subscribe</a>
+    </div>
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>Price/Day</th>
+            <th>Action</th>
+        </tr>
+        <tr th:each="car : ${cars}">
+            <td th:text="${car.model}"></td>
+            <td th:text="${car.pricePerDay}"></td>
+            <td><a th:href="@{/book(carId=${car.id})}">Book</a></td>
+        </tr>
+    </table>
+</body>
+</html>

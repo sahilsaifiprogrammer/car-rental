@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Subscribe</title>
+  <!--   <link rel="stylesheet" href="/css/styles.css"> -->
+</head>
+<body>
+    <h2>Subscribe</h2>
+    <form th:action="@{/subscribe}" th:object="${subscription}" method="post">
+        <label>Plan: 
+            <select th:field="*{plan}" required>
+                <option value="Basic">Basic - $10/month</option>
+                <option value="Premium">Premium - $20/month</option>
+            </select>
+        </label><br>
+        <label>Start Date: <input type="date" th:field="*{startDate}" required></label><br>
+        <label>End Date: <input type="date" th:field="*{endDate}" required></label><br>
+        <button type="submit">Subscribe</button>
+    </form>
+</body>
+</html>

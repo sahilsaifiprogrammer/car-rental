@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Car</title>
+  <!--   <link rel="stylesheet" href="/css/styles.css"> -->
+</head>
+<body>
+    <h2>Add Car</h2>
+    <form th:action="@{/car/add}" th:object="${car}" method="post">
+        <label>Model: <input type="text" th:field="*{model}" required></label><br>
+        <label>Price/Day: <input type="number" step="0.01" th:field="*{pricePerDay}" required></label><br>
+        <button type="submit">Add Car</button>
+    </form>
+</body>
+</html>
